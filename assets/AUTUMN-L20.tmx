@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.0" orientation="orthogonal" width="96" height="32" tilewidth="128" tileheight="128">
+ <tileset firstgid="1" name="terrain" tilewidth="128" tileheight="128" spacing="2" margin="1">
+  <image source="gfx/w2/terrain.png" trans="ff00ff" width="1170" height="390"/>
+ </tileset>
+ <tileset firstgid="28" name="objects" tilewidth="128" tileheight="128" spacing="2" margin="1">
+  <image source="gfx/w2/objects.png" trans="ff00ff" width="520" height="520"/>
+ </tileset>
+ <tileset firstgid="44" name="leaves" tilewidth="32" tileheight="32" spacing="2" margin="1">
+  <image source="gfx/w2/leaves.png" trans="ff00ff" width="72" height="72"/>
+ </tileset>
+ <tileset firstgid="48" name="objects-tall" tilewidth="256" tileheight="512" spacing="2" margin="1">
+  <image source="gfx/w2/objects-tall.png" trans="ff00ff" width="516" height="514"/>
+ </tileset>
+ <tileset firstgid="50" name="objects-long" tilewidth="256" tileheight="128" spacing="2" margin="1">
+  <image source="gfx/w2/objects-long.png" trans="ff00ff" width="260" height="520"/>
+ </tileset>
+ <tileset firstgid="54" name="objects-special" tilewidth="64" tileheight="64" spacing="2" margin="1">
+  <image source="gfx/w2/objects-special.png" trans="ff00ff" width="132" height="132"/>
+ </tileset>
+ <tileset firstgid="58" name="objects-animated" tilewidth="128" tileheight="128" spacing="2" margin="1">
+  <image source="gfx/w2/objects-animated.png" trans="ff00ff" width="260" height="650"/>
+ </tileset>
+ <layer name="Map" width="96" height="32">
+  <properties>
+   <property name="type" value="map"/>
+  </properties>
+  <data encoding="base64" compression="zlib">
+   eJztV4tOwzAMNGM8yhgbMJ7//6HEolavUVLnNTWbfNIJCJrreOezS2QwGAwGg8FgMBgMBkP/2Dg+ZJwb2mLneMw4N7TFyfEn49zQDuwxg+Mbzb0mdm5oC/aYw8hjwvmlo7eZxh7DNf6mudecxjP//NLR20yT+jPZa+4c7+nfe+T8murf00wTj2eNSw8g5eyaZgDXv5f7oMdr7KlnS4F66+E+6PF+Dxy8v3vp2Rqg3nq4D3q/xtp81947UPviqY+OL443VJcbx97SNDtTY/n6R93786Ck/ljztfeOkNc+O3447mnKjXPOraMfO3RPjntL8+9poHT9l8wsrHmLvWMz5i261ci6lvui9kOU3HZwlqoX0fGSV2BcjaFdqGRmYc1b1F909ur4lcAnytNX6d7t659j1Wi91QxA/bfwH9GZ+EaIn/BzT3F/TdEh9jz3HvYd9xbWVtOu9vyUvHI9aEn/4oep8WR+1mool6gf7Luc3jpHPingnNFXccZJLfGde+m7iPmnppslvWk7B84F1s8vTfV/D8T344TipvTe0p1yPIhzDs1fqaX/nNh3u5b2RR/b8fnie+Jta+STW3+sOf4euyvOLdxdQ1oNaSv2v5K+qNlVtF4rjRmqf2z3G2jev7hjaH2P/ZDznnjtxPdGYWz3k5ldun9pfpWqz5R+0D6bMzPOTX//xr0vtPvF6qv1H/bO2rrribh/c63/ALLGP+E=
+  </data>
+ </layer>
+ <objectgroup name="Coins" width="96" height="32">
+  <properties>
+   <property name="type" value="coins"/>
+  </properties>
+  <object name="Coin" gid="36" x="7727" y="2935"/>
+  <object name="Coin" gid="36" x="2192" y="3279"/>
+  <object name="Coin" gid="36" x="1920" y="3200"/>
+  <object name="Coin" gid="36" x="11392" y="1920"/>
+  <object name="Coin" gid="36" x="2870" y="3322"/>
+  <object name="Coin" gid="36" x="2944" y="3840"/>
+  <object name="Coin" gid="36" x="11392" y="1792"/>
+  <object name="Coin" gid="36" x="1408" y="3712"/>
+  <object name="Coin" gid="36" x="512" y="3712"/>
+  <object name="Coin" gid="36" x="4927" y="2821"/>
+  <object name="Coin" gid="36" x="8960" y="2944"/>
+  <object name="Coin" gid="36" x="7168" y="3328"/>
+  <object name="Coin" gid="36" x="2304" y="3328"/>
+  <object name="Coin" gid="36" x="2497" y="3584"/>
+  <object name="Coin" gid="36" x="11392" y="1664"/>
+  <object name="Coin" gid="36" x="7806" y="2917"/>
+  <object name="Coin" gid="36" x="9088" y="2944"/>
+  <object name="Coin" gid="36" x="7925" y="2999"/>
+  <object name="Coin" gid="36" x="9216" y="2944"/>
+  <object name="Coin" gid="36" x="6400" y="2944"/>
+  <object name="Coin" gid="36" x="1408" y="3584"/>
+  <object name="Coin" gid="36" x="2944" y="3968"/>
+  <object name="Coin" gid="36" x="1408" y="3456"/>
+  <object name="Coin" gid="36" x="384" y="3712"/>
+  <object name="Coin" gid="36" x="9728" y="2560"/>
+  <object name="Coin" gid="36" x="9728" y="2688"/>
+  <object name="Coin" gid="36" x="256" y="3712"/>
+  <object name="Coin" gid="36" x="9728" y="2432"/>
+  <object name="Coin" gid="36" x="7687" y="2996"/>
+  <object name="Coin" gid="36" x="7881" y="2940"/>
+ </objectgroup>
+ <objectgroup name="Decorations Back" width="96" height="32">
+  <properties>
+   <property name="type" value="decorations"/>
+  </properties>
+  <object name="Bones" gid="29" x="5632" y="2560"/>
+  <object name="Bush" gid="30" x="6656" y="2688"/>
+  <object name="Tree" gid="48" x="9344" y="2688"/>
+  <object name="Heap" gid="50" x="10624" y="1920"/>
+  <object name="Tree" gid="48" x="768" y="2688"/>
+  <object name="Web" gid="28" x="2009" y="3348"/>
+  <object name="Web" gid="28" x="923" y="3429"/>
+  <object name="Grass" gid="39" x="1096" y="3839"/>
+  <object name="Grass" gid="39" x="8704" y="2560"/>
+  <object name="Web" gid="28" x="8795" y="2933"/>
+  <object name="Bush" gid="34" x="11008" y="1152"/>
+  <object name="Web" gid="28" x="6996" y="2938"/>
+  <object name="Bush" gid="30" x="3456" y="2816"/>
+  <object name="Bones" gid="29" x="3456" y="3200"/>
+  <object name="Bones" gid="29" x="8320" y="2816"/>
+  <object name="Tree" gid="48" x="2688" y="3584"/>
+  <object name="Web Right" gid="32" x="10901" y="1434"/>
+  <object name="Web Right" gid="32" x="2711" y="3580"/>
+  <object name="Web" gid="28" x="9540" y="2590"/>
+  <object name="Web Right" gid="32" x="10771" y="1896"/>
+  <object name="Web Right" gid="32" x="7198" y="3464"/>
+  <object name="Tree" gid="48" x="10240" y="1152"/>
+  <object name="Tree" gid="48" x="10752" y="1920"/>
+  <object name="Tree" gid="48" x="8192" y="2560"/>
+  <object name="Tree" gid="48" x="4864" y="2816"/>
+  <object name="Tree" gid="48" x="5504" y="1792"/>
+  <object name="Web Right" gid="32" x="2959" y="4093"/>
+  <object name="Bush" gid="34" x="1664" y="3200"/>
+  <object name="Web" gid="28" x="11222" y="1565"/>
+  <object name="Web" gid="28" x="10420" y="1474"/>
+  <object name="Web" gid="28" x="11342" y="2063"/>
+  <object name="Web" gid="28" x="10508" y="1539"/>
+  <object name="Grass" gid="39" x="6400" y="2944"/>
+  <object name="Grass" gid="39" x="9315" y="2944"/>
+  <object name="Grass" gid="39" x="11520" y="2688"/>
+  <object name="Web Right" gid="32" x="1120" y="3171"/>
+  <object name="Web" gid="28" x="925" y="2832"/>
+  <object name="Web Right" gid="32" x="9876" y="2693"/>
+  <object name="Web Right" gid="32" x="9824" y="2253"/>
+  <object name="Web Right" gid="32" x="9856" y="2176"/>
+  <object name="Web" gid="28" x="9531" y="2358"/>
+ </objectgroup>
+ <objectgroup name="Decorations Front" width="96" height="32">
+  <properties>
+   <property name="type" value="decorations"/>
+   <property name="zIndex" value="5"/>
+  </properties>
+  <object name="Cloud" gid="51" x="7168" y="896"/>
+  <object name="Cloud" gid="51" x="9985" y="256"/>
+  <object name="Cloud" gid="51" x="4096" y="1152"/>
+  <object name="Cloud" gid="51" x="4608" y="1219"/>
+  <object name="Cloud" gid="51" x="2176" y="1280"/>
+  <object name="Cloud" gid="51" x="2688" y="1024"/>
+  <object name="Cloud" gid="51" x="3840" y="384"/>
+  <object name="Cloud" gid="51" x="4224" y="1664"/>
+  <object name="Cloud" gid="51" x="9600" y="512"/>
+  <object name="Cloud" gid="52" x="10368" y="512"/>
+  <object name="Cloud" gid="52" x="3072" y="1408"/>
+  <object name="Cloud" gid="52" x="7168" y="384"/>
+  <object name="Cloud" gid="52" x="1792" y="1920"/>
+  <object name="Cloud" gid="52" x="3072" y="1664"/>
+  <object name="Cloud" gid="52" x="3456" y="1408"/>
+  <object name="Cloud" gid="52" x="9216" y="256"/>
+  <object name="Cloud" gid="52" x="1280" y="1536"/>
+  <object name="Cloud" gid="52" x="2304" y="640"/>
+  <object name="Cloud" gid="52" x="1792" y="384"/>
+  <object name="Cloud" gid="52" x="1536" y="256"/>
+  <object name="Cloud" gid="52" x="4224" y="640"/>
+  <object name="Cloud" gid="52" x="8192" y="1536"/>
+  <object name="Cloud" gid="52" x="3712" y="1091"/>
+  <object name="Cloud" gid="52" x="6913" y="1408"/>
+  <object name="Cloud" gid="52" x="1408" y="768"/>
+  <object name="Cloud" gid="51" x="8448" y="256"/>
+  <object name="Cloud" gid="51" x="7680" y="1408"/>
+  <object name="Cloud" gid="51" x="10496" y="256"/>
+  <object name="Cloud" gid="51" x="9089" y="768"/>
+  <object name="Cloud" gid="51" x="9344" y="128"/>
+  <object name="Cloud" gid="51" x="4864" y="128"/>
+  <object name="Cloud" gid="51" x="128" y="256"/>
+  <object name="Cloud" gid="52" x="256" y="896"/>
+  <object name="Cloud" gid="52" x="384" y="1664"/>
+  <object name="Cloud" gid="52" x="1025" y="256"/>
+  <object name="Cloud" gid="52" x="2816" y="512"/>
+  <object name="Cloud" gid="52" x="9728" y="896"/>
+  <object name="Cloud" gid="52" x="5376" y="384"/>
+  <object name="Cloud" gid="52" x="5888" y="256"/>
+  <object name="Cloud" gid="52" x="4480" y="1347"/>
+  <object name="Cloud" gid="52" x="8448" y="1024"/>
+  <object name="Cloud" gid="51" x="11264" y="384"/>
+  <object name="Cloud" gid="51" x="7936" y="640"/>
+  <object name="Cloud" gid="52" x="9344" y="1152"/>
+  <object name="Cloud" gid="52" x="11776" y="768"/>
+  <object name="Cloud" gid="51" x="6400" y="640"/>
+  <object name="Cloud" gid="51" x="4992" y="896"/>
+  <object name="Cloud" gid="51" x="6400" y="1024"/>
+  <object name="Cloud" gid="51" x="7808" y="896"/>
+  <object name="Cloud" gid="51" x="3200" y="1024"/>
+  <object name="Cloud" gid="51" x="6016" y="1024"/>
+  <object name="Cloud" gid="51" x="640" y="1152"/>
+  <object name="Cloud" gid="51" x="10880" y="640"/>
+ </objectgroup>
+ <objectgroup name="Death" width="96" height="32">
+  <properties>
+   <property name="type" value="death"/>
+  </properties>
+  <object name="Web" x="6988" y="2855" width="108" height="83"/>
+  <object name="Web" x="2006" y="3270" width="108" height="83"/>
+  <object name="Web" x="924" y="3341" width="108" height="83"/>
+  <object name="Web" x="8811" y="2855" width="108" height="83"/>
+  <object name="Web" x="2738" y="3493" width="108" height="83"/>
+  <object name="Web" x="10920" y="1349" width="108" height="83"/>
+  <object name="Water" x="11904" y="3734" width="384" height="128"/>
+  <object name="Water" x="6016" y="2572" width="128" height="128"/>
+  <object name="Water" x="7552" y="3087" width="256" height="128"/>
+  <object name="Web" x="10793" y="1805" width="108" height="83"/>
+  <object name="Web" x="9540" y="2503" width="108" height="83"/>
+  <object name="Web" x="7211" y="3387" width="108" height="83"/>
+  <object name="Web" x="2971" y="3996" width="108" height="83"/>
+  <object name="Water" x="4" y="3739" width="640" height="128"/>
+  <object name="Water" x="3714" y="2838" width="1152" height="128"/>
+  <object name="Web" x="11248" y="1461" width="108" height="83"/>
+  <object name="Web" x="10420" y="1383" width="108" height="83"/>
+  <object name="Web" x="11337" y="1979" width="108" height="83"/>
+  <object name="Web" x="10521" y="1467" width="108" height="83"/>
+  <object name="Web" x="1133" y="3076" width="108" height="83"/>
+  <object name="Web" x="935" y="2723" width="108" height="83"/>
+  <object name="Web" x="9832" y="2180" width="108" height="83"/>
+  <object name="Web" x="9886" y="2604" width="108" height="83"/>
+  <object name="Web" x="9546" y="2263" width="108" height="83"/>
+  <object name="Web" x="9882" y="2080" width="108" height="83"/>
+ </objectgroup>
+ <objectgroup name="WindAnimated" width="96" height="32">
+  <properties>
+   <property name="animated" value="true"/>
+   <property name="type" value="windanimated"/>
+  </properties>
+  <object name="Shroom" gid="60" x="7296" y="3072"/>
+  <object name="Shroom" gid="58" x="7808" y="3072"/>
+  <object name="Shroom" gid="60" x="7424" y="3072"/>
+ </objectgroup>
+ <objectgroup name="Wall" width="96" height="32">
+  <properties>
+   <property name="type" value="wall"/>
+   <property name="wall" value="true"/>
+  </properties>
+  <object x="640" y="3712" width="128" height="384"/>
+  <object x="6" y="4065" width="628" height="21"/>
+  <object x="768" y="2688" width="256" height="1152"/>
+  <object x="1152" y="2560" width="256" height="1280"/>
+  <object x="1024" y="3840" width="128" height="128"/>
+  <object x="1408" y="3712" width="128" height="128"/>
+  <object x="1536" y="3328" width="128" height="384"/>
+  <object x="1664" y="3200" width="384" height="128"/>
+  <object x="812" y="2231" width="156" height="327"/>
+  <object x="1688" y="3097" width="77" height="100"/>
+  <object x="2733" y="3122" width="162" height="331"/>
+  <object x="2048" y="3328" width="384" height="128"/>
+  <object x="2304" y="3456" width="128" height="128"/>
+  <object x="2432" y="3584" width="512" height="128"/>
+  <object x="2816" y="3712" width="128" height="384"/>
+  <object x="3072" y="3456" width="128" height="640"/>
+  <object x="3200" y="3200" width="128" height="256"/>
+  <object x="3328" y="2816" width="384" height="384"/>
+  <object x="3482" y="2712" width="94" height="107"/>
+  <object x="3717" y="3174" width="1150" height="24"/>
+  <object x="4864" y="2816" width="384" height="384"/>
+  <object x="4911" y="2351" width="167" height="338"/>
+  <object x="5248" y="2560" width="128" height="256"/>
+  <object x="5376" y="2304" width="128" height="256"/>
+  <object x="5504" y="1792" width="256" height="512"/>
+  <object x="5557" y="1331" width="150" height="329"/>
+  <object x="5760" y="2176" width="128" height="384"/>
+  <object x="5888" y="2560" width="128" height="256"/>
+  <object x="6018" y="2798" width="126" height="19"/>
+  <object x="6144" y="2560" width="256" height="384"/>
+  <object x="6400" y="2944" width="128" height="128"/>
+  <object x="6528" y="2688" width="512" height="384"/>
+  <object x="7040" y="3072" width="128" height="384"/>
+  <object x="7168" y="3456" width="128" height="128"/>
+  <object x="7296" y="3072" width="256" height="512"/>
+  <object x="7555" y="3563" width="256" height="19"/>
+  <object x="7808" y="3072" width="384" height="512"/>
+  <object x="8192" y="2560" width="640" height="512"/>
+  <object x="8241" y="2099" width="167" height="333"/>
+  <object x="8832" y="2944" width="512" height="128"/>
+  <object x="9344" y="2688" width="640" height="256"/>
+  <object x="9391" y="2227" width="160" height="331"/>
+  <object x="9984" y="2048" width="128" height="640"/>
+  <object x="10112" y="1536" width="128" height="512"/>
+  <object x="10240" y="1152" width="256" height="384"/>
+  <object x="10289" y="688" width="167" height="327"/>
+  <object x="10496" y="1536" width="128" height="384"/>
+  <object x="10624" y="1920" width="256" height="128"/>
+  <object x="10799" y="1464" width="165" height="329"/>
+  <object x="10880" y="1792" width="128" height="128"/>
+  <object x="11008" y="1152" width="256" height="384"/>
+  <object x="11026" y="1049" width="96" height="103"/>
+  <object x="11008" y="1536" width="384" height="128"/>
+  <object x="11264" y="1664" width="128" height="384"/>
+  <object x="11392" y="2048" width="128" height="640"/>
+  <object x="11520" y="2688" width="128" height="384"/>
+  <object x="11648" y="3072" width="128" height="640"/>
+  <object x="11776" y="3712" width="128" height="384"/>
+  <object x="11913" y="4065" width="370" height="21"/>
+  <object x="6677" y="2590" width="90" height="94"/>
+ </objectgroup>
+ <objectgroup name="Special" width="96" height="32">
+  <properties>
+   <property name="type" value="special"/>
+   <property name="wall" value="true"/>
+  </properties>
+  <object name="Apple" gid="54" x="8192" y="2560"/>
+  <object name="Apple" gid="54" x="4992" y="2304"/>
+  <object name="Clog" gid="43" x="2944" y="3712"/>
+  <object name="Clog" gid="43" x="8581" y="2638"/>
+  <object name="Clog" gid="43" x="384" y="3840"/>
+  <object name="Apple" gid="54" x="3328" y="2816"/>
+  <object name="Apple" gid="54" x="5248" y="2560"/>
+  <object name="Clog" gid="43" x="10927" y="1597"/>
+  <object name="Clog" gid="43" x="7168" y="3200"/>
+  <object name="Clog" gid="43" x="6400" y="2816"/>
+  <object name="Clog" gid="43" x="4852" y="2894"/>
+  <object name="Clog" gid="43" x="5012" y="2890"/>
+  <object name="Apple" gid="54" x="8225" y="2047"/>
+  <object name="Apple" gid="54" x="8355" y="2048"/>
+  <object name="Apple" gid="54" x="10335" y="646"/>
+  <object name="Apple" gid="54" x="11037" y="1021"/>
+  <object name="Clog" gid="43" x="10624" y="1973"/>
+  <object name="Clog" gid="43" x="10624" y="1664"/>
+  <object name="Butterfly" gid="55" x="1536" y="3072"/>
+  <object name="Butterfly" gid="55" x="1024" y="3712"/>
+  <object name="Butterfly" gid="55" x="8064" y="2688"/>
+  <object name="Butterfly" gid="56" x="8320" y="1920"/>
+  <object name="Butterfly" gid="56" x="8448" y="2432"/>
+  <object name="Butterfly" gid="56" x="2048" y="3200"/>
+  <object name="Butterfly" gid="56" x="2560" y="3328"/>
+  <object name="Swallow" x="256" y="1792" width="256" height="128"/>
+  <object name="Swallow" x="1024" y="2304" width="384" height="128"/>
+  <object name="Swallow" x="1920" y="2432" width="1280" height="128"/>
+  <object name="Swallow" x="4736" y="1152" width="1280" height="128"/>
+  <object name="Swallow" x="5120" y="896" width="1408" height="128"/>
+  <object name="Swallow" x="7296" y="1792" width="1280" height="128"/>
+  <object name="Swallow" x="6784" y="2176" width="1152" height="128"/>
+  <object name="Swallow" x="9472" y="384" width="2176" height="128"/>
+  <object name="Swallow" x="10624" y="640" width="1536" height="128"/>
+  <object name="Swallow" x="6656" y="2432" width="768" height="128"/>
+  <object name="Swallow" x="2944" y="2048" width="640" height="128"/>
+  <object name="Swallow" x="2304" y="2816" width="256" height="128"/>
+  <object name="Swallow" x="1536" y="2304" width="256" height="128"/>
+  <object name="Swallow" x="640" y="1920" width="256" height="128"/>
+  <object name="Swallow" x="1024" y="2048" width="256" height="128"/>
+  <object name="Swallow" x="1408" y="2048" width="256" height="128"/>
+  <object name="Swallow" x="768" y="1664" width="1152" height="128"/>
+  <object name="Swallow" x="10624" y="1024" width="256" height="128"/>
+  <object name="Swallow" x="3584" y="2432" width="640" height="128"/>
+  <object name="Swallow" x="4224" y="2304" width="640" height="128"/>
+ </objectgroup>
+ <objectgroup name="End" width="96" height="32">
+  <properties>
+   <property name="type" value="end"/>
+  </properties>
+  <object name="End" x="10652" y="1891" width="168" height="27"/>
+ </objectgroup>
+ <objectgroup name="Start" width="96" height="32">
+  <properties>
+   <property name="type" value="start"/>
+  </properties>
+  <object name="Start" x="1071" y="3717" width="28" height="26"/>
+ </objectgroup>
+ <objectgroup name="WindSkewable" width="96" height="32">
+  <properties>
+   <property name="type" value="windskewable"/>
+  </properties>
+  <object name="Grass" gid="35" x="3584" y="2816"/>
+  <object name="Long Grass" gid="37" x="8704" y="2560"/>
+  <object name="Long Grass" gid="37" x="5376" y="2304"/>
+  <object name="Grass" gid="31" x="5376" y="2304"/>
+  <object name="Long Grass" gid="37" x="3584" y="2816"/>
+  <object name="Dandelion" gid="40" x="1024" y="3840"/>
+  <object name="Grass" gid="31" x="9472" y="2688"/>
+  <object name="Long Grass" gid="37" x="9472" y="2688"/>
+  <object name="Grass" gid="31" x="5760" y="2176"/>
+  <object name="Long Grass" gid="37" x="5760" y="2176"/>
+  <object name="Grass" gid="35" x="640" y="3712"/>
+  <object name="Long Grass" gid="37" x="640" y="3712"/>
+  <object name="Grass" gid="35" x="3072" y="3456"/>
+  <object name="Long Grass" gid="37" x="3072" y="3456"/>
+  <object name="Long Grass" gid="37" x="9984" y="2048"/>
+  <object name="Grass" gid="31" x="9984" y="2048"/>
+  <object name="Grass" gid="31" x="6176" y="2558"/>
+  <object name="Long Grass" gid="37" x="6144" y="2560"/>
+  <object name="Grass" gid="31" x="5882" y="2557"/>
+  <object name="Long Grass" gid="37" x="5888" y="2560"/>
+ </objectgroup>
+ <objectgroup name="ElasticWall" width="96" height="32">
+  <properties>
+   <property name="type" value="elastic"/>
+  </properties>
+  <object name="Elastic" x="7303" y="2962" width="248" height="112"/>
+  <object name="Elastic" x="7820" y="2968" width="103" height="99"/>
+ </objectgroup>
+ <objectgroup name="Physics" width="96" height="32">
+  <properties>
+   <property name="damping" value="1"/>
+   <property name="type" value="physics"/>
+  </properties>
+  <object name="Minileaf" gid="44" x="6222" y="1340"/>
+  <object name="Minileaf" gid="45" x="9300" y="640"/>
+  <object name="Minileaf" gid="44" x="2833" y="3011"/>
+  <object name="Minileaf" gid="44" x="7686" y="1024"/>
+  <object name="Minileaf" gid="44" x="8698" y="748"/>
+  <object name="Minileaf" gid="45" x="2865" y="3092"/>
+  <object name="Minileaf" gid="45" x="5667" y="1165"/>
+  <object name="Minileaf" gid="45" x="6232" y="1197"/>
+  <object name="Minileaf" gid="45" x="7882" y="1512"/>
+  <object name="Minileaf" gid="45" x="2671" y="3094"/>
+  <object name="Minileaf" gid="44" x="8186" y="1280"/>
+  <object name="Minileaf" gid="45" x="8186" y="1280"/>
+  <object name="Minileaf" gid="45" x="5661" y="1261"/>
+  <object name="Minileaf" gid="44" x="8193" y="896"/>
+  <object name="Minileaf" gid="44" x="3945" y="1229"/>
+  <object name="Minileaf" gid="45" x="9044" y="256"/>
+  <object name="Minileaf" gid="44" x="5504" y="1152"/>
+  <object name="Minileaf" gid="45" x="3901" y="1024"/>
+  <object name="Minileaf" gid="45" x="8788" y="512"/>
+ </objectgroup>
+</map>

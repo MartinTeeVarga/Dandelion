@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101e29">
+  <meta name="description" content="Draw the wind, collect coins, and guide a dandelion seed to fertile soil.">
+  <title>Mr. Dandelion</title>
+  <link rel="icon" href="./ic_launcher-web.png">
+  <link rel="stylesheet" href="./web/style.css">
+  <script type="module" src="./web/main.js"></script>
+</head>
+<body>
+  <main id="game" class="game" aria-label="Mr. Dandelion">
+    <canvas id="landscape" aria-label="Game world. Drag and release to blow wind in the direction of your stroke.">
+      Draw wind with a mouse or touchscreen to move the seed.
+    </canvas>
+
+    <section id="home" class="screen home" aria-labelledby="title">
+      <div class="home-shade"></div>
+      <div class="home-copy">
+        <h1 id="title"><span>Mr.</span> Dandelion</h1>
+        <p class="intro">Draw the wind, collect coins, and guide your seed to fertile soil.</p>
+        <div class="actions">
+          <button id="play" class="button primary" type="button">Play</button>
+          <button id="browse" class="button glass" type="button">Choose a level</button>
+        </div>
+      </div>
+      <img class="hero-seed" src="./assets/gfx/wx/dandelion-big.png" alt="">
+    </section>
+
+    <section id="levels" class="screen level-select" aria-labelledby="levels-heading" hidden>
+      <div class="level-inner">
+        <header class="level-header">
+          <button class="button glass" id="back-home" type="button">Home</button>
+          <div>
+            <h2 id="levels-heading">Choose a level</h2>
+            <p id="season-progress"></p>
+          </div>
+        </header>
+        <div class="season-tabs" aria-label="Seasons" id="seasons"></div>
+        <div class="level-grid" id="level-grid" aria-label="Levels"></div>
+      </div>
+    </section>
+
+    <div class="utilities" id="utilities">
+      <button id="mute" class="utility" type="button" aria-pressed="false"><span class="sound-icon" aria-hidden="true"></span><span id="sound-label">Sound on</span></button>
+      <button id="fullscreen" class="utility fullscreen" type="button" aria-label="Enter fullscreen">
+        <svg class="fullscreen-enter" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M14 10l6-6m-5 0h5v5M10 14l-6 6m0-5v5h5"/>
+        </svg>
+        <svg class="fullscreen-exit" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 4l-6 6m0-5v5h5M4 20l6-6m-5 0h5v5"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="hud" class="hud" hidden>
+      <div class="hud-stats">
+        <div class="hud-chip stage"><span id="stage"></span></div>
+        <div class="hud-chip" aria-label="Coins collected"><span class="coin-icon" aria-hidden="true"></span><span id="coins"></span></div>
+        <div class="hud-chip points"><small>Score</small><span id="score">0</span></div>
+        <div id="timer-chip" class="hud-chip timer" hidden><small>Time</small><span id="timer"></span></div>
+      </div>
+      <div class="hud-actions">
+        <button class="utility" id="radar" type="button" aria-pressed="false">Coin map</button>
+        <button class="utility" id="pause" type="button" aria-label="Pause"><span class="pause-icon" aria-hidden="true"></span></button>
+      </div>
+    </div>
+
+    <div id="gesture-tip" class="gesture-tip" hidden>
+      <span class="tip-stroke" aria-hidden="true">↗</span>
+      <div><strong>Draw a gust</strong><span>Drag and release in the direction you want the seed to fly.</span></div>
+    </div>
+
+    <section id="overlay" class="screen overlay" aria-labelledby="overlay-title" hidden>
+      <div class="sheet">
+        <img id="result-art" alt="" hidden>
+        <p id="overlay-kicker" class="kicker"></p>
+        <h2 id="overlay-title"></h2>
+        <p id="overlay-copy"></p>
+        <div id="result-stats" class="result-stats" hidden>
+          <div id="result-stars" class="stars" aria-label="Stars"></div>
+          <p id="result-numbers"></p>
+        </div>
+        <div class="actions" id="overlay-actions"></div>
+      </div>
+    </section>
+
+    <p id="rotate" class="rotate" hidden>Rotate your device to play in landscape.</p>
+    <p id="announcer" class="visually-hidden" role="status"></p>
+  </main>
+</body>
+</html>
