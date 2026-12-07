@@ -83,10 +83,10 @@ export class Flight {
     this.timeLimit = map.seasonIndex === 2 ? this.coins.length + map.columns + map.levelIndex * 2 : null;
   }
 
-  blow(points, zoom) {
+  blow(points, zoom, minimumLength = 13) {
     const length = points.slice(1).reduce((total, point, i) =>
       total + Math.hypot(point.x - points[i].x, point.y - points[i].y), 0);
-    if (length < 13 || this.outcome) return false;
+    if (length < minimumLength || this.outcome) return false;
 
     const duration = clamp((points.at(-1).time - points[0].time) / 1000, 0.09, 0.55);
     const strength = 2.5 * Math.min(1, 650 / length) / zoom;

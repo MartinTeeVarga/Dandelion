@@ -317,52 +317,67 @@ function clearStroke() {
   trails = [];
 }
 
-function point(event) {
-  const rect = canvas.getBoundingClientRect();
-  const scale = viewHeight / rect.height;
+function point(event, bounds) {
+  const scale = viewHeight / bounds.height;
   return {
-    x: (event.clientX - rect.left) * scale,
-    y: (event.clientY - rect.top) * scale,
+    x: (event.clientX - bounds.left) * scale,
+    y: (event.clientY - bounds.top) * scale,
     time: event.timeStamp,
   };
 }
 
-function addPoint(event) {
-  const next = point(event);
+function addPoint(event, bounds, minSpacing = 2) {
+  const next = point(event, bounds);
   const previous = stroke.at(-1);
-  if (Math.hypot(next.x - previous.x, next.y - previous.y) < 3) return;
+  if (Math.hypot(next.x - previous.x, next.y - previous.y) <= minSpacing * viewHeight / bounds.height) return;
   if (stroke.length >= 128) stroke = stroke.filter((_, index) => index % 2 === 0);
   stroke.push(next);
 }
 
+function finishStroke(event) {
+  const bounds = canvas.getBoundingClientRect();
+  if (event) addPoint(event, bounds, 0);
+  const minimumLength = 6 * viewHeight / bounds.height;
+  if (flight.blow(stroke, zoom, minimumLength)) trails.push({ points: stroke, at: clock });
+  pointerId = null;
+  stroke = null;
+}
+
 canvas.addEventListener('pointerdown', event => {
-  if (mode !== 'playing' || flight.outcome || pointerId !== null || event.button !== 0) return;
+  if (mode !== 'playing' || flight.outcome || event.button !== 0) return;
+  if (pointerId !== null && pointerId !== event.pointerId) return;
   audio.activate();
   event.preventDefault();
   pointerId = event.pointerId;
-  stroke = [point(event)];
-  canvas.setPointerCapture(pointerId);
+  stroke = [point(event, canvas.getBoundingClientRect())];
+  try {
+    canvas.setPointerCapture(pointerId);
+  } catch {
+    // The window listeners still receive pointer events within the page.
+  }
 });
 
-canvas.addEventListener('pointermove', event => {
+window.addEventListener('pointermove', event => {
   if (event.pointerId !== pointerId) return;
+  if (event.pointerType === 'mouse' && !(event.buttons & 1)) {
+    // A mouse button chord can release the primary button without pointerup.
+    finishStroke(event.button === 0 ? event : null);
+    return;
+  }
+  const bounds = canvas.getBoundingClientRect();
   const samples = event.getCoalescedEvents?.();
-  for (const sample of samples?.length ? samples : [event]) addPoint(sample);
-});
+  for (const sample of samples ?? []) addPoint(sample, bounds);
+  addPoint(event, bounds);
+}, true);
 
-canvas.addEventListener('pointerup', event => {
-  if (event.pointerId !== pointerId) return;
-  addPoint(event);
-  if (flight.blow(stroke, zoom)) trails.push({ points: stroke, at: clock });
-  pointerId = null;
-  stroke = null;
-});
+window.addEventListener('pointerup', event => {
+  if (event.pointerId === pointerId) finishStroke(event);
+}, true);
 
-for (const type of ['pointercancel', 'lostpointercapture']) {
-  canvas.addEventListener(type, event => {
-    if (event.pointerId === pointerId) clearStroke();
-  });
-}
+window.addEventListener('pointercancel', event => {
+  if (event.pointerId === pointerId) clearStroke();
+}, true);
+window.addEventListener('blur', clearStroke);
 canvas.addEventListener('contextmenu', event => event.preventDefault());
 
 byId('play').onclick = () => {
