@@ -74,6 +74,14 @@ function click() {
   audio.effect('menu-click');
 }
 
+function trackEvent(name) {
+  try {
+    window.umami?.track(name)?.catch(() => {});
+  } catch {
+    // Keep the game running if the tracker fails.
+  }
+}
+
 function showHome() {
   lastAttempt++;
   flight = undefined;
@@ -236,6 +244,7 @@ function finish(outcome) {
   byId('hud').hidden = true;
   byId('gesture-tip').hidden = true;
   if (outcome.success) {
+    trackEvent('level_completed');
     audio.effect('game-level-completed');
     audio.track('wx-level-completed', false);
   } else {
@@ -354,7 +363,11 @@ for (const type of ['pointercancel', 'lostpointercapture']) {
 }
 canvas.addEventListener('contextmenu', event => event.preventDefault());
 
-byId('play').onclick = () => { click(); startLevel(nextUnfinished()); };
+byId('play').onclick = () => {
+  trackEvent('play_clicked');
+  click();
+  startLevel(nextUnfinished());
+};
 byId('browse').onclick = () => { click(); showLevels(Math.floor(nextUnfinished() / levelsPerSeason)); };
 const installButton = byId('install');
 const appleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent)
