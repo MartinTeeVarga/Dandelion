@@ -130,12 +130,12 @@ h1 span { color: #fff8de; font-size: 0.65em; }
 .utilities {
   position: absolute;
   z-index: 4;
-  top: 3.3%;
-  right: 2.5%;
+  top: max(3.3%, env(safe-area-inset-top));
+  right: max(2.5%, env(safe-area-inset-right));
   display: flex;
   gap: 0.7cqw;
 }
-.game.in-flight .utilities { top: auto; bottom: 3.3%; }
+.game.in-flight .utilities { top: auto; bottom: max(3.3%, env(safe-area-inset-bottom)); }
 
 .utility, .hud-chip {
   min-height: clamp(29px, 3.45cqw, 55px);
@@ -163,7 +163,7 @@ h1 span { color: #fff8de; font-size: 0.65em; }
 #mute[aria-pressed="true"] .sound-icon {
   clip-path: polygon(0 31%, 28% 31%, 58% 4%, 58% 96%, 28% 69%, 0 69%);
 }
-.fullscreen { aspect-ratio: 1; padding: 0; }
+.fullscreen { aspect-ratio: 1; min-width: 44px; min-height: 44px; padding: 0; }
 .fullscreen svg {
   width: 1.5em;
   height: 1.5em;

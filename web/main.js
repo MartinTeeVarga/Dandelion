@@ -371,21 +371,30 @@ byId('mute').onclick = () => {
   writeSave();
   updateSoundButton();
 };
-byId('fullscreen').hidden = !document.fullscreenEnabled;
-byId('fullscreen').onclick = async () => {
-  click();
+const fullscreenButton = byId('fullscreen');
+let fullscreenPending = false;
+fullscreenButton.hidden = !document.fullscreenEnabled;
+fullscreenButton.onclick = async () => {
+  if (fullscreenPending) return;
+  fullscreenPending = true;
   try {
+    click();
     if (document.fullscreenElement) await document.exitFullscreen();
     else {
       await document.body.requestFullscreen();
-      await screen.orientation?.lock?.('landscape');
+      screen.orientation?.lock?.('landscape').catch(() => {});
     }
   } catch {
-    // The frame stays in landscape when fullscreen or orientation lock is unavailable.
+    byId('announcer').textContent = 'Could not change fullscreen mode.';
+  } finally {
+    fullscreenPending = false;
   }
 };
 document.addEventListener('fullscreenchange', () => {
-  byId('fullscreen').setAttribute('aria-label', document.fullscreenElement ? 'Exit fullscreen' : 'Enter fullscreen');
+  const label = document.fullscreenElement ? 'Exit fullscreen' : 'Enter fullscreen';
+  fullscreenButton.setAttribute('aria-label', label);
+  fullscreenButton.title = label;
+  clearStroke();
   renderer.resize();
 });
 document.addEventListener('visibilitychange', () => {
@@ -394,7 +403,7 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) pause();
 });
 document.addEventListener('keydown', event => {
-  if (event.key !== 'Escape' || event.repeat) return;
+  if (event.key !== 'Escape' || event.repeat || document.fullscreenElement) return;
   if (mode === 'playing') pause();
   else if (mode === 'paused') resume();
   else if (mode === 'levels') showHome();

@@ -114,8 +114,10 @@ export class Renderer {
     const ratio = Math.min(2, window.devicePixelRatio || 1);
     if (this.viewWidth !== viewWidth) this.camera = null;
     this.viewWidth = viewWidth;
-    this.canvas.width = Math.max(1, Math.round(bounds.width * ratio));
-    this.canvas.height = Math.max(1, Math.round(bounds.height * ratio));
+    const width = Math.max(1, Math.round(bounds.width * ratio));
+    const height = Math.max(1, Math.round(bounds.height * ratio));
+    if (this.canvas.width !== width) this.canvas.width = width;
+    if (this.canvas.height !== height) this.canvas.height = height;
   }
 
   draw(map, sprites, flight, time, dt, trails, stroke, radar) {
