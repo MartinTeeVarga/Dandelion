@@ -54,6 +54,7 @@ let trails = [];
 let radar = false;
 let lastFrame = performance.now() / 1000;
 let clock = lastFrame;
+const physicsStep = 1 / 120;
 let accumulator = 0;
 let reportAt = Infinity;
 let lastHUD;
@@ -212,6 +213,7 @@ async function startLevel(index) {
     if (attempt !== lastAttempt) return;
     sprites = loadedSprites;
     flight = new Flight(map, (name, variation) => audio.effect(`game-${name}-${variation}`), finish);
+    accumulator = 0;
     renderer.camera = null;
     lastHUD = undefined;
     byId('stage').textContent = stage;
@@ -462,21 +464,19 @@ document.addEventListener('keydown', event => {
 function animate(timestamp) {
   requestAnimationFrame(animate);
   clock = timestamp / 1000;
-  const dt = Math.min(0.06, clock - lastFrame);
+  const dt = Math.max(0, Math.min(0.06, clock - lastFrame));
   lastFrame = clock;
   if (mode === 'playing' || mode === 'result') {
     accumulator += dt;
-    while (accumulator >= 1 / 120) {
-      flight.tick(1 / 120);
-      accumulator -= 1 / 120;
+    while (accumulator >= physicsStep) {
+      flight.tick(physicsStep);
+      accumulator -= physicsStep;
     }
     if (mode === 'playing' && !flight.outcome) updateHUD();
     if (flight.sceneTime >= reportAt) showResult();
-  } else {
-    accumulator = 0;
   }
   trails = trails.filter(trail => clock - trail.at < 0.55);
-  renderer.draw(flight?.map ?? backMap, sprites, flight, clock, dt, trails, stroke, radar);
+  renderer.draw(flight?.map ?? backMap, sprites, flight, accumulator / physicsStep, clock, dt, trails, stroke, radar);
 }
 
 updateSoundButton();

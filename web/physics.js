@@ -57,6 +57,7 @@ export class Flight {
     this.effect = onEffect;
     this.finish = onFinish;
     this.seed = { x: map.start.x, y: map.start.y, vx: 0, vy: 0, angle: 0, facing: 1, grounded: false };
+    this.previousSeed = { x: this.seed.x, y: this.seed.y, angle: this.seed.angle };
     this.walls = map.walls.map(wall => ({
       ...wall, w: Math.max(1, wall.w), h: Math.max(1, wall.h), bounce: wall.type === 'elastic',
     }));
@@ -119,6 +120,9 @@ export class Flight {
     }
 
     const seed = this.seed;
+    this.previousSeed.x = seed.x;
+    this.previousSeed.y = seed.y;
+    this.previousSeed.angle = seed.angle;
     let windX = 0;
     let windY = 0;
     this.breezes = this.breezes.filter(gust => {

@@ -174,7 +174,21 @@ const spriteNames = {
 };
 
 export async function loadSprites() {
-  const sprites = await Promise.all(Object.entries(spriteNames).map(async ([key, file]) =>
+  const images = await Promise.all(Object.entries(spriteNames).map(async ([key, file]) =>
     [key, await loadImage(`gfx/wx/${file}.png`)]));
-  return Object.fromEntries(sprites);
+  const { seed, ...sprites } = Object.fromEntries(images);
+
+  // Copy each pose into its own image so scaling cannot sample adjacent poses.
+  const width = seed.width / 2;
+  const height = seed.height / 3;
+  const seedFrames = Array.from({ length: 6 }, (_, index) => {
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(seed, index % 2 * width, Math.floor(index / 2) * height, width, height, 0, 0, width, height);
+    return canvas;
+  });
+  return { ...sprites, seedFrames };
 }

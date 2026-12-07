@@ -11,6 +11,16 @@ function follow(map, x, y, worldWidth) {
   };
 }
 
+function interpolateSeed(flight, progress) {
+  const { seed, previousSeed } = flight;
+  if (flight.outcome) return seed;
+  return {
+    x: previousSeed.x + (seed.x - previousSeed.x) * progress,
+    y: previousSeed.y + (seed.y - previousSeed.y) * progress,
+    angle: previousSeed.angle + (seed.angle - previousSeed.angle) * progress,
+  };
+}
+
 export function frame(context, image, columns, rows, index, x, y, width, height) {
   const w = image.width / columns;
   const h = image.height / rows;
@@ -120,15 +130,15 @@ export class Renderer {
     if (this.canvas.height !== height) this.canvas.height = height;
   }
 
-  draw(map, sprites, flight, time, dt, trails, stroke, radar) {
+  draw(map, sprites, flight, progress, time, dt, trails, stroke, radar) {
     const viewWidth = this.viewWidth;
     if (!map || !viewWidth) return;
     const worldWidth = viewWidth / zoom;
     const ctx = this.context;
     ctx.setTransform(this.canvas.width / viewWidth, 0, 0, this.canvas.height / viewHeight, 0, 0);
-    const seed = flight?.seed;
-    const targetX = seed ? seed.x : map.goal.x - 440;
-    const targetY = seed ? seed.y - 110 : map.goal.y - 300;
+    const pose = flight && interpolateSeed(flight, progress);
+    const targetX = pose ? pose.x : map.goal.x - 440;
+    const targetY = pose ? pose.y - 110 : map.goal.y - 300;
     const target = follow(map, targetX, targetY, worldWidth);
     if (!this.camera || !flight) this.camera = target;
     else {
@@ -154,7 +164,7 @@ export class Renderer {
     ctx.translate(-camera.x, -camera.y);
     terrain(ctx, map, camera, worldWidth);
     scenery(ctx, map, camera, worldWidth, flight, false);
-    if (flight && sprites) this.drawFlight(ctx, flight, sprites);
+    if (flight && sprites) this.drawFlight(ctx, flight, sprites, pose);
     scenery(ctx, map, camera, worldWidth, flight, true);
     if (flight && !flight.outcome) goalMarker(ctx, map.goal, flight.sceneTime);
     ctx.restore();
@@ -176,7 +186,7 @@ export class Renderer {
     }
   }
 
-  drawFlight(ctx, flight, sprites) {
+  drawFlight(ctx, flight, sprites, pose) {
     for (const clog of flight.clogs) tile(ctx, clog.tile, clog.gid, clog.x, clog.y);
     for (const apple of flight.apples) drawBody(ctx, apple);
     for (const leaf of flight.leaves) drawBody(ctx, leaf);
@@ -227,10 +237,10 @@ export class Renderer {
       const bob = !flight.started ? Math.sin(sceneTime * 3) * 6 : 0;
       ctx.save();
       ctx.globalAlpha = Math.max(0, 1 - elapsed * 1.5);
-      ctx.translate(seed.x, seed.y + bob + (outcome?.reason === 'water' ? elapsed * 85 : 0));
-      ctx.rotate(seed.angle + (outcome?.reason === 'web' ? Math.sin(elapsed * 30) * 0.13 : elapsed * 3));
+      ctx.translate(pose.x, pose.y + bob + (outcome?.reason === 'water' ? elapsed * 85 : 0));
+      ctx.rotate(pose.angle + (outcome?.reason === 'web' ? Math.sin(elapsed * 30) * 0.13 : elapsed * 3));
       ctx.scale(seed.facing, 1);
-      frame(ctx, sprites.seed, 2, 3, sprite, -64, -64, 128, 128);
+      ctx.drawImage(sprites.seedFrames[sprite], -64, -64, 128, 128);
       ctx.restore();
     }
 
