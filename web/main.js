@@ -1,6 +1,6 @@
 import { assets, levelsPerSeason, loadLevel, loadSprites, seasons } from './maps.js';
 import { Flight } from './physics.js';
-import { Renderer, viewHeight, viewWidth, zoom } from './render.js';
+import { Renderer, viewHeight, zoom } from './render.js';
 import { GameAudio } from './audio.js';
 
 const byId = id => document.getElementById(id);
@@ -308,9 +308,10 @@ function clearStroke() {
 
 function point(event) {
   const rect = canvas.getBoundingClientRect();
+  const scale = viewHeight / rect.height;
   return {
-    x: (event.clientX - rect.left) / rect.width * viewWidth,
-    y: (event.clientY - rect.top) / rect.height * viewHeight,
+    x: (event.clientX - rect.left) * scale,
+    y: (event.clientY - rect.top) * scale,
     time: event.timeStamp,
   };
 }
@@ -376,7 +377,7 @@ byId('fullscreen').onclick = async () => {
   try {
     if (document.fullscreenElement) await document.exitFullscreen();
     else {
-      await game.requestFullscreen();
+      await document.body.requestFullscreen();
       await screen.orientation?.lock?.('landscape');
     }
   } catch {

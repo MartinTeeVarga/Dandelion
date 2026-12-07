@@ -14,7 +14,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Open [http://127.0.0.1:8000](http://127.0.0.1:8000) in a modern browser. The game loads its maps over HTTP. This development preview runs directly from the source files.
 
-Drag with the mouse or a finger and release to blow the seed along the path you drew. Collect coins and land on the patch marked **Fertile soil**. Collecting several coins from the same gust increases their point value. The Winter timer starts with your first gust. Progress and best scores are saved in the current browser.
+Drag with the mouse or a finger and release to blow the seed along the path you drew. Collect coins and land on the patch beneath the arrow. Collecting several coins from the same gust increases their point value. The Winter timer starts with your first gust. Progress and best scores are saved in the current browser.
 
 ## Static hosting
 

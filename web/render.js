@@ -1,12 +1,10 @@
 import { clamp } from './physics.js';
 
-export const viewWidth = 1280;
 export const viewHeight = 720;
 export const zoom = 0.6;
-const worldWidth = viewWidth / zoom;
 const worldHeight = viewHeight / zoom;
 
-function follow(map, x, y) {
+function follow(map, x, y, worldWidth) {
   return {
     x: clamp(x - worldWidth / 2, 0, map.width - worldWidth),
     y: clamp(y - worldHeight / 2, 0, map.height - worldHeight),
@@ -34,7 +32,7 @@ function tile(context, graphic, gid, x, y, width = graphic?.w, height = graphic?
   }
 }
 
-function scenery(context, map, camera, flight, foreground) {
+function scenery(context, map, camera, worldWidth, flight, foreground) {
   const time = flight?.sceneTime ?? 0;
   const windAge = flight ? flight.time - flight.lastWind : Infinity;
   const breeze = Math.max(0, 1 - windAge / 0.9);
@@ -57,7 +55,7 @@ function scenery(context, map, camera, flight, foreground) {
   }
 }
 
-function terrain(context, map, camera) {
+function terrain(context, map, camera, worldWidth) {
   const { size, columns, rows } = map;
   const left = Math.max(0, Math.floor(camera.x / size));
   const right = Math.min(columns - 1, Math.ceil((camera.x + worldWidth) / size));
@@ -90,27 +88,14 @@ function drawBody(context, object) {
 
 function goalMarker(context, goal, time) {
   const x = goal.x + goal.w / 2;
-  const y = goal.y - 132 + Math.sin(time * 3) * 7;
-  context.save();
-  context.lineWidth = 3;
-  context.strokeStyle = '#fff3ba';
-  context.fillStyle = '#253b2e';
-  context.beginPath();
-  context.roundRect(x - 79, y - 24, 158, 43, 17);
-  context.fill();
-  context.stroke();
+  const y = goal.y - 103 + Math.sin(time * 3) * 7;
   context.fillStyle = '#fff3ba';
-  context.font = 'bold 23px system-ui';
-  context.textAlign = 'center';
-  context.textBaseline = 'middle';
-  context.fillText('Fertile soil', x, y - 2);
   context.beginPath();
-  context.moveTo(x - 10, y + 29);
-  context.lineTo(x + 10, y + 29);
-  context.lineTo(x, y + 44);
+  context.moveTo(x - 10, y);
+  context.lineTo(x + 10, y);
+  context.lineTo(x, y + 15);
   context.closePath();
   context.fill();
-  context.restore();
 }
 
 export class Renderer {
@@ -119,22 +104,30 @@ export class Renderer {
     this.context = canvas.getContext('2d', { alpha: false });
     this.camera = null;
     this.flakes = Array.from({ length: 42 }, () =>
-      [Math.random() * viewWidth, Math.random() * viewHeight, 0.25 + Math.random() * 0.75]);
+      [Math.random(), Math.random() * viewHeight, 0.25 + Math.random() * 0.75]);
   }
 
   resize() {
     const bounds = this.canvas.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return;
+    const viewWidth = viewHeight * bounds.width / bounds.height;
     const ratio = Math.min(2, window.devicePixelRatio || 1);
+    if (this.viewWidth !== viewWidth) this.camera = null;
+    this.viewWidth = viewWidth;
     this.canvas.width = Math.max(1, Math.round(bounds.width * ratio));
     this.canvas.height = Math.max(1, Math.round(bounds.height * ratio));
   }
 
   draw(map, sprites, flight, time, dt, trails, stroke, radar) {
-    if (!map) return;
+    const viewWidth = this.viewWidth;
+    if (!map || !viewWidth) return;
+    const worldWidth = viewWidth / zoom;
     const ctx = this.context;
     ctx.setTransform(this.canvas.width / viewWidth, 0, 0, this.canvas.height / viewHeight, 0, 0);
     const seed = flight?.seed;
-    const target = follow(map, seed ? seed.x : map.goal.x - 440, seed ? seed.y - 110 : map.goal.y - 300);
+    const targetX = seed ? seed.x : map.goal.x - 440;
+    const targetY = seed ? seed.y - 110 : map.goal.y - 300;
+    const target = follow(map, targetX, targetY, worldWidth);
     if (!this.camera || !flight) this.camera = target;
     else {
       this.camera.x += (target.x - this.camera.x) * (1 - Math.exp(-dt * 7));
@@ -146,23 +139,27 @@ export class Renderer {
     sky.addColorStop(1, map.season.sky[1]);
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, viewWidth, viewHeight);
-    const offset = (-camera.x * zoom * 0.32) % viewWidth;
-    ctx.drawImage(map.background, offset, 0, viewWidth, viewHeight);
-    if (offset < 0) ctx.drawImage(map.background, offset + viewWidth, 0, viewWidth, viewHeight);
+    const backgroundWidth = viewHeight * map.background.width / map.background.height;
+    const crop = Math.max(0, (backgroundWidth - viewWidth) / 2);
+    const offset = -(camera.x * zoom * 0.32 + crop) % backgroundWidth;
+    ctx.drawImage(map.background, offset, 0, backgroundWidth, viewHeight);
+    if (offset + backgroundWidth < viewWidth) {
+      ctx.drawImage(map.background, offset + backgroundWidth, 0, backgroundWidth, viewHeight);
+    }
 
     ctx.save();
     ctx.scale(zoom, zoom);
     ctx.translate(-camera.x, -camera.y);
-    terrain(ctx, map, camera);
-    scenery(ctx, map, camera, flight, false);
+    terrain(ctx, map, camera, worldWidth);
+    scenery(ctx, map, camera, worldWidth, flight, false);
     if (flight && sprites) this.drawFlight(ctx, flight, sprites);
-    scenery(ctx, map, camera, flight, true);
+    scenery(ctx, map, camera, worldWidth, flight, true);
     if (flight && !flight.outcome) goalMarker(ctx, map.goal, flight.sceneTime);
     ctx.restore();
 
     if (map.seasonIndex === 2 && ![6, 13].includes(map.levelIndex) && sprites) {
       for (const [x, y, depth] of this.flakes) {
-        const snowX = (x + time * 16 * depth) % viewWidth;
+        const snowX = (x * viewWidth + time * 16 * depth) % viewWidth;
         const snowY = (y + time * 44 * depth) % viewHeight;
         ctx.globalAlpha = depth * 0.65;
         ctx.drawImage(sprites.snow, snowX, snowY, 12 * depth, 12 * depth);
@@ -271,6 +268,7 @@ export class Renderer {
   }
 
   goalPointer(ctx, goal, camera) {
+    const viewWidth = this.viewWidth;
     const x = (goal.x + goal.w / 2 - camera.x) * zoom;
     const y = (goal.y - 70 - camera.y) * zoom;
     if (x > 28 && x < viewWidth - 28 && y > 18 && y < viewHeight - 32) return;
@@ -300,7 +298,7 @@ export class Renderer {
     const map = flight.map;
     const width = 211;
     const height = Math.min(106, width * map.height / map.width);
-    const left = viewWidth - width - 30;
+    const left = this.viewWidth - width - 30;
     const top = 110;
     ctx.save();
     ctx.fillStyle = '#162d40e8';
