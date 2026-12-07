@@ -2,6 +2,8 @@
 
 The original Android platformer, ported to a static website. The browser version uses the original maps, sprites, music, and sound effects for all 63 levels in Summer, Autumn, and Winter.
 
+[Play Mr. Dandelion on GitHub Pages](https://martinteevarga.github.io/Dandelion/)
+
 ## Play locally
 
 From this directory, run:
@@ -25,4 +27,4 @@ npm run build
 
 The build writes minified HTML, CSS, and JavaScript to `dist/`, along with the original browser assets. Serve the contents of that directory from any static web host. All asset paths work from a subdirectory.
 
-GitHub Actions builds the same directory on pushes to `main` and stores it as the `dandelion-site` artifact. GitHub Free supports GitHub Pages for public repositories. A private personal repository requires GitHub Pro to use Pages. [GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+On pushes to `main`, GitHub Actions builds the site, stores it as the `dandelion-site` artifact, and deploys it to GitHub Pages. You can also run the workflow manually from the Actions tab.
