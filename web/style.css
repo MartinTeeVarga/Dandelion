@@ -87,6 +87,16 @@ h1 span { color: #fff8de; font-size: 0.65em; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1cqw; }
 .home-copy .actions { margin-top: 2.55cqw; }
 
+.music-credit {
+  position: absolute;
+  bottom: max(3.3%, env(safe-area-inset-bottom));
+  left: max(7.2%, env(safe-area-inset-left));
+  right: 7.2%;
+  color: #e8f4f7;
+  font-size: clamp(11px, 1.02cqw, 16px);
+}
+.music-credit a { color: inherit; text-underline-offset: 0.16em; }
+
 .button {
   min-height: clamp(32px, 4.25cqw, 68px);
   padding: 0.52em 1.32em;
@@ -112,6 +122,21 @@ h1 span { color: #fff8de; font-size: 0.65em; }
 
 .glass { background: #152e41db; border-color: #e3f5ff46; }
 .glass:hover { background: #24475c; }
+
+.install-guide {
+  width: min(28rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: clamp(1rem, 4vw, 2rem);
+  color: #e8f4f7;
+  background: #132b3e;
+  border: 1px solid #d7f2ff50;
+  border-radius: 1rem;
+}
+.install-guide::backdrop { background: #102333c9; backdrop-filter: blur(5px); }
+.install-guide h2 { color: #fff3b9; font-size: clamp(1.4rem, 5vw, 2rem); }
+.install-guide ol { margin: 1rem 0; padding-left: 1.4em; line-height: 1.45; }
+.install-guide li + li { margin-top: 0.45em; }
+.install-guide .button { min-height: 44px; font-size: 0.95rem; }
 
 .hero-seed {
   position: absolute;

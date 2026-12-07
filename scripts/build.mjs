@@ -27,7 +27,8 @@ await Promise.all([
   }),
   minify(html, { collapseWhitespace: true, removeComments: true })
     .then(output => writeFile(join(dist, 'index.html'), output)),
-  cp(join(root, 'ic_launcher-web.png'), join(dist, 'ic_launcher-web.png')),
+  ...['manifest.webmanifest', 'ic_launcher-192.png', 'ic_launcher-web.png']
+    .map(name => cp(join(root, name), join(dist, name))),
   ...maps.map(name => cp(join(assets, name), join(dist, 'assets', name))),
   ...assetDirectories.map(directory => cp(join(assets, directory), join(dist, 'assets', directory), {
     recursive: true,

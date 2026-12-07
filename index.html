@@ -7,6 +7,8 @@
   <meta name="description" content="Draw the wind, collect coins, and guide a dandelion seed to fertile soil.">
   <title>Mr. Dandelion</title>
   <link rel="icon" type="image/png" href="./ic_launcher-web.png">
+  <link rel="apple-touch-icon" href="./ic_launcher-web.png">
+  <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./web/style.css">
   <script type="module" src="./web/main.js"></script>
 </head>
@@ -24,9 +26,11 @@
         <div class="actions">
           <button id="play" class="button primary" type="button">Play</button>
           <button id="browse" class="button glass" type="button">Choose a level</button>
+          <button id="install" class="button glass" type="button" hidden>Add to Home Screen</button>
         </div>
       </div>
       <img class="hero-seed" src="./assets/gfx/wx/dandelion-big.png" alt="">
+      <p class="music-credit">Music by <a href="https://incompetech.com/music/royalty-free/">Kevin MacLeod (Incompetech)</a></p>
     </section>
 
     <section id="levels" class="screen level-select" aria-labelledby="levels-heading" hidden>
@@ -90,5 +94,17 @@
     <p id="rotate" class="rotate" hidden>Rotate your device to play in landscape.</p>
     <p id="announcer" class="visually-hidden" role="status"></p>
   </main>
+  <dialog id="install-guide" class="install-guide" aria-labelledby="install-guide-title">
+    <h2 id="install-guide-title">Add to Home Screen on iPhone</h2>
+    <ol>
+      <li>Open the game in Safari.</li>
+      <li>Tap <strong>Share</strong>. In Safari’s compact layout, open the <strong>More</strong> menu first.</li>
+      <li>Choose <strong>Add to Home Screen</strong>. If it’s missing, look under <strong>Edit Actions</strong>.</li>
+      <li>To open the game in your browser, turn off <strong>Open as Web App</strong> if shown, then tap <strong>Add</strong>.</li>
+    </ol>
+    <form method="dialog">
+      <button class="button glass" type="submit" autofocus>Done</button>
+    </form>
+  </dialog>
 </body>
 </html>

@@ -356,6 +356,43 @@ canvas.addEventListener('contextmenu', event => event.preventDefault());
 
 byId('play').onclick = () => { click(); startLevel(nextUnfinished()); };
 byId('browse').onclick = () => { click(); showLevels(Math.floor(nextUnfinished() / levelsPerSeason)); };
+const installButton = byId('install');
+const appleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent)
+  || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const showInstallGuide = appleMobile && !navigator.standalone
+  && !window.matchMedia('(display-mode: standalone)').matches;
+if (showInstallGuide) {
+  installButton.hidden = false;
+  installButton.setAttribute('aria-haspopup', 'dialog');
+}
+
+let installPrompt;
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  installPrompt = event;
+  installButton.hidden = false;
+});
+installButton.onclick = async () => {
+  const prompt = installPrompt;
+  if (!prompt) {
+    if (showInstallGuide) {
+      if (document.fullscreenElement) await document.exitFullscreen().catch(() => {});
+      byId('install-guide').showModal();
+    }
+    return;
+  }
+  installPrompt = undefined;
+  installButton.hidden = true;
+  try {
+    await prompt.prompt();
+  } catch {
+    byId('announcer').textContent = 'Could not open the install prompt.';
+  }
+};
+window.addEventListener('appinstalled', () => {
+  installPrompt = undefined;
+  installButton.hidden = true;
+});
 byId('back-home').onclick = () => { click(); showHome(); byId('browse').focus(); };
 byId('pause').onclick = () => { click(); pause(); };
 byId('radar').onclick = () => {
